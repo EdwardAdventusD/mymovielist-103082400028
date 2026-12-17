@@ -6,8 +6,8 @@ import '../models/film.dart';
 import '../widgets/chip_filter.dart';
 import '../widgets/form_film.dart';
 import '../widgets/kartu_film.dart';
-// import 'film_detail_page.dart';
-// import 'film_edit_page.dart';
+import 'film_detail_page.dart';
+import 'film_edit_page.dart';
 
 class FilmListPage extends StatelessWidget {
   const FilmListPage({super.key});
