@@ -1,10 +1,11 @@
-import 'dart:io';
+import 'package:flutter/foundation.dart' show kIsWeb;
 
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../controllers/film_controller.dart';
+import '../widgets/poster_film.dart';
 
 class KameraFilmPage extends StatefulWidget {
   final String filmId;
@@ -145,9 +146,9 @@ class _KameraFilmPageState extends State<KameraFilmPage> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Image.file(
-                  File(fotoPath.value),
-                  height: MediaQuery.of(sheetContext).size.height * 0.6,
+                gambarDariPath(
+                  fotoPath.value,
+                  tinggi: MediaQuery.of(sheetContext).size.height * 0.6,
                   fit: BoxFit.contain,
                 ),
                 const SizedBox(height: 16),
@@ -194,6 +195,21 @@ class _KameraFilmPageState extends State<KameraFilmPage> {
               if (!siap.value || kamera == null) {
                 return const Center(child: CircularProgressIndicator());
               }
+              if (kIsWeb) {
+                // Di web ukuran preview diberi kotak tetap lalu diskalakan memenuhi layar
+                return ClipRect(
+                  child: SizedBox.expand(
+                    child: FittedBox(
+                      fit: BoxFit.cover,
+                      child: SizedBox(
+                        width: 640,
+                        height: 480,
+                        child: CameraPreview(kamera!),
+                      ),
+                    ),
+                  ),
+                );
+              }
               return Center(child: CameraPreview(kamera!));
             }),
           ),
@@ -214,7 +230,7 @@ class _KameraFilmPageState extends State<KameraFilmPage> {
                   ),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(6),
-                    child: Image.file(File(fotoPath.value), fit: BoxFit.cover),
+                    child: gambarDariPath(fotoPath.value, fit: BoxFit.cover),
                   ),
                 ),
               );
